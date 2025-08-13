@@ -1,0 +1,84 @@
+﻿@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GoogleDocs</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GoogleDocs.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <script src="https://cdn.tiny.cloud/1/@Configuration["TinyMCE:ApiKey"]/tinymce/8/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+          selector: 'textarea#tiny',
+              plugins: [
+                'a11ychecker', 'accordion', 'advlist', 'anchor', 'autolink', 'autosave',
+                'charmap', 'code', 'codesample', 'directionality', 'emoticons', 'exportpdf',
+                'exportword', 'fullscreen', 'help', 'image', 'importcss', 'importword',
+                'insertdatetime', 'link', 'lists', 'markdown', 'math', 'media', 'nonbreaking',
+                'pagebreak', 'preview', 'quickbars', 'save', 'searchreplace', 'table',
+                'visualblocks', 'visualchars', 'wordcount'
+              ],
+              toolbar: 'undo redo | accordion accordionremove | ' +
+                'importword exportword exportpdf | math | ' +
+                'blocks fontfamily fontsize | bold italic underline strikethrough | ' +
+                'align numlist bullist | link image | table media | ' +
+                'lineheight outdent indent | forecolor backcolor removeformat | ' +
+                'charmap emoticons | code fullscreen preview | save print | ' +
+                'pagebreak anchor codesample | ltr rtl',
+              menubar: 'file edit view insert format tools table help'
+        })
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
+            <div class="container-fluid px-4">
+                <!-- Brand -->
+                <a class="navbar-brand fw-bold text-dark" asp-area="" asp-controller="Docs" asp-action="Index">
+                    <i class="bi bi-journal-text me-2 text-dark"></i> GoogleDocs
+                </a>
+
+                <!-- Mobile toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Nav Items -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto">
+                        <!-- Example future nav links -->
+                    </ul>
+
+                    <!-- Login / Profile -->
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer mt-auto bg-white">
+        <div class="container-fluid px-4 d-flex justify-content-center py-1">
+            <small class="text-secondary fw-medium">
+                &copy; 2025 <span class="fw-bold">GoogleDocs</span>
+            </small>
+        </div>
+    </footer>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

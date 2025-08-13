@@ -1,0 +1,52 @@
+﻿# ASP.NET Core
+secrets.json
+appsettings.json
+appsettings.Development.json
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.db
+*.db-journal
+
+# Visual Studio temporary files, build results, and user files
+.vs/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# MonoDevelop
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio Code
+.vscode/
+
+# JetBrains Rider
+.idea/
+
+# Logs
+*.log
+
+# Publish output
+publish/
+out/
+
+# npm/node_modules (if using JS packages in your project)
+node_modules/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+

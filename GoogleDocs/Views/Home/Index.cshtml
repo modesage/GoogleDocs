@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-5">
+    <!-- Hero Section -->
+    <div class="p-5 rounded shadow-sm bg-light text-center">
+        <h1 class="display-4 fw-bold mb-3 text-primary">Welcome to GoogleDocs</h1>
+        <p class="fs-5 mb-4 text-secondary">
+            Build and manage your documents seamlessly with our platform.
+        </p>
+        <div class="d-flex justify-content-center">
+            <a asp-controller="Docs" asp-action="Index" class="btn btn-primary btn-lg shadow-sm">
+                Go to My Documents
+            </a>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="row mt-5 text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <i class="bi bi-pencil-square display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Edit Documents</h5>
+                    <p class="text-secondary">Create, edit, and manage your documents easily in one place.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <i class="bi bi-cloud-arrow-up display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Save & Export</h5>
+                    <p class="text-secondary">Save your documents securely and export them as PDFs for easy sharing.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Enhanced Editor Experience</h5>
+                    <p class="text-secondary">Enjoy a powerful and smooth editor for document creation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    a.btn {
+        transition: transform 0.1s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+        a.btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+        }
+</style>
